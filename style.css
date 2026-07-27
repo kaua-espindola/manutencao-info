@@ -1,0 +1,728 @@
+/* ==========================================================================
+   Base & Reset
+   ========================================================================== */
+:root {
+    --color-red: #E60012;
+    --color-blue: #5C94FC;
+    --color-green: #00A800;
+    --color-yellow: #F8D820;
+    --color-brown: #C84C0C;
+    --color-black: #000000;
+    --color-white: #FFFFFF;
+    
+    --font-heading: 'Press Start 2P', cursive;
+    --font-text: 'Inter', sans-serif;
+    
+    --border-thick: 4px solid var(--color-black);
+    --shadow-pixel: 6px 6px 0px var(--color-black);
+    --shadow-pixel-hover: 2px 2px 0px var(--color-black);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-text);
+    background-color: var(--color-white);
+    color: var(--color-black);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ==========================================================================
+   Typography (Mobile First)
+   ========================================================================== */
+h1 { font-size: 18px; }
+h2 { font-size: 16px; margin-bottom: 20px; }
+h3 { font-size: 14px; margin-bottom: 12px; }
+p { font-size: 16px; }
+
+/* ==========================================================================
+   Buttons & UI Elements (Retro Style)
+   ========================================================================== */
+.btn {
+    display: inline-block;
+    padding: 16px 24px;
+    font-family: var(--font-heading);
+    font-size: 12px;
+    text-align: center;
+    border: var(--border-thick);
+    box-shadow: var(--shadow-pixel);
+    cursor: pointer;
+    transition: all 0.1s ease-in-out;
+    border-radius: 0; /* Pixel art style */
+    min-width: 44px;
+    min-height: 44px;
+    user-select: none;
+}
+
+.btn:active {
+    transform: translate(4px, 4px);
+    box-shadow: var(--shadow-pixel-hover);
+}
+
+.btn-mario {
+    background-color: var(--color-yellow);
+    color: var(--color-black);
+}
+
+.btn-mario:hover {
+    background-color: #ffe659;
+}
+
+.item-box {
+    background-color: var(--color-white);
+    border: var(--border-thick);
+    box-shadow: var(--shadow-pixel);
+    padding: 24px;
+    position: relative;
+    transition: transform 0.2s ease;
+}
+
+.item-box:hover {
+    transform: translateY(-5px);
+}
+
+/* ==========================================================================
+   Header & Nav
+   ========================================================================== */
+.header {
+    background-color: var(--color-white);
+    border-bottom: var(--border-thick);
+    padding: 15px 0;
+}
+
+.header-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    color: var(--color-red);
+    text-shadow: 2px 2px 0px var(--color-black);
+    font-size: 20px;
+}
+
+.main-nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.nav-link {
+    font-family: var(--font-heading);
+    font-size: 10px;
+    color: var(--color-black);
+    text-transform: uppercase;
+    transition: color 0.2s;
+    padding: 5px;
+}
+
+.nav-link:hover {
+    color: var(--color-red);
+    text-shadow: 1px 1px 0px var(--color-black);
+}
+
+@media (min-width: 768px) {
+    .header-container {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+    .logo {
+        font-size: 24px;
+    }
+    .nav-link {
+        font-size: 12px;
+    }
+}
+
+/* ==========================================================================
+   Hero Section & Animations
+   ========================================================================== */
+.hero {
+    background-color: var(--color-blue);
+    padding: 60px 0 80px;
+    position: relative;
+    border-bottom: var(--border-thick);
+    text-align: center;
+    overflow: hidden;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Super Mario Block and Coin Animation */
+.coin-block-anim {
+    position: relative;
+    margin-bottom: 20px;
+    width: 44px;
+    height: 44px;
+}
+
+.mario-block {
+    position: absolute;
+    bottom: 0;
+    width: 44px;
+    height: 44px;
+    background-color: #F89020;
+    border: 4px solid var(--color-black);
+    box-shadow: inset -4px -4px 0px #C84C0C, inset 4px 4px 0px #F8D820;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-heading);
+    font-size: 20px;
+    color: var(--color-black);
+    z-index: 2;
+    animation: block-bump 2s infinite;
+}
+
+.mario-coin {
+    position: absolute;
+    bottom: 44px;
+    left: 8px;
+    width: 28px;
+    height: 36px;
+    background-color: var(--color-yellow);
+    border: 4px solid var(--color-black);
+    border-radius: 50%;
+    z-index: 1;
+    opacity: 0;
+    animation: coin-pop 2s infinite;
+}
+
+.mario-coin::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 8px;
+    width: 4px;
+    height: 20px;
+    background-color: #C84C0C;
+}
+
+@keyframes block-bump {
+    0%, 20%, 100% { transform: translateY(0); }
+    10% { transform: translateY(-10px); }
+}
+
+@keyframes coin-pop {
+    0%, 20%, 100% { transform: translateY(0); opacity: 0; }
+    5% { opacity: 1; }
+    10% { transform: translateY(-50px); opacity: 1; }
+    15% { transform: translateY(-30px); opacity: 0; }
+}
+
+.hero-title {
+    color: var(--color-white);
+    text-shadow: 3px 3px 0px var(--color-black);
+    margin-bottom: 40px;
+    line-height: 1.8;
+}
+
+/* Animated Clouds */
+.cloud {
+    position: absolute;
+    background: var(--color-white);
+    border: 4px solid var(--color-black);
+    z-index: 1;
+    animation: float-cloud linear infinite;
+}
+
+@keyframes float-cloud {
+    0% { transform: translateX(100vw); }
+    100% { transform: translateX(-120vw); } /* Vai além da tela esquerda */
+}
+
+.cloud-1 {
+    width: 80px;
+    height: 30px;
+    top: 40px;
+    left: 10%;
+    box-shadow: 4px 4px 0px rgba(0,0,0,0.2);
+    animation-duration: 25s;
+}
+.cloud-1::before {
+    content: '';
+    position: absolute;
+    top: -16px;
+    left: 12px;
+    width: 30px;
+    height: 30px;
+    background: var(--color-white);
+    border: 4px solid var(--color-black);
+    border-bottom: none;
+    border-right: none;
+}
+
+.cloud-2 {
+    width: 120px;
+    height: 40px;
+    top: 90px;
+    left: 50%; /* Posição inicial visual ignorada pela animação, mas ajuda fallback */
+    box-shadow: 4px 4px 0px rgba(0,0,0,0.2);
+    animation-duration: 35s;
+    animation-delay: -10s;
+}
+.cloud-2::before {
+    content: '';
+    position: absolute;
+    top: -24px;
+    left: 20px;
+    width: 40px;
+    height: 40px;
+    background: var(--color-white);
+    border: 4px solid var(--color-black);
+    border-bottom: none;
+    border-right: none;
+}
+
+.cloud-3 {
+    width: 90px;
+    height: 35px;
+    top: 150px;
+    left: 80%;
+    box-shadow: 4px 4px 0px rgba(0,0,0,0.2);
+    animation-duration: 20s;
+    animation-delay: -5s;
+}
+.cloud-3::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: 15px;
+    width: 35px;
+    height: 35px;
+    background: var(--color-white);
+    border: 4px solid var(--color-black);
+    border-bottom: none;
+    border-right: none;
+}
+
+/* ==========================================================================
+   Social Proof (HUD Stats)
+   ========================================================================== */
+.hud-stats {
+    background-color: var(--color-black);
+    color: var(--color-white);
+    padding: 30px 0;
+    border-bottom: var(--border-thick);
+}
+
+.hud-container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    align-items: center;
+    text-align: center;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.stat-label {
+    font-family: var(--font-heading);
+    font-size: 14px;
+    color: var(--color-yellow);
+}
+
+.stat-value {
+    font-family: var(--font-heading);
+    font-size: 24px;
+}
+
+.stat-desc {
+    font-family: var(--font-text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   Services
+   ========================================================================== */
+.services {
+    padding: 60px 0;
+    background-color: #f0f0f0;
+    border-bottom: var(--border-thick);
+    text-align: center;
+}
+
+.section-title {
+    color: var(--color-red);
+    text-shadow: 2px 2px 0px var(--color-black);
+    margin-bottom: 16px;
+}
+
+.section-subtitle {
+    margin-bottom: 40px;
+    font-weight: 600;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+}
+
+.card-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.card-title {
+    color: var(--color-blue);
+    text-shadow: 1px 1px 0px var(--color-black);
+}
+
+.card-text {
+    font-size: 15px;
+    color: #333;
+}
+
+/* ==========================================================================
+   Item Shop (Loja)
+   ========================================================================== */
+.item-shop {
+    padding: 60px 0;
+    background-color: var(--color-white);
+    border-bottom: var(--border-thick);
+    text-align: center;
+}
+
+.shop-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+}
+
+.shop-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.product-img {
+    font-size: 64px;
+    margin-bottom: 20px;
+    background: #f9f9f9;
+    border: var(--border-thick);
+    padding: 20px;
+}
+
+.product-title {
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: var(--color-black);
+    min-height: 40px;
+}
+
+.product-price {
+    font-family: var(--font-heading);
+    color: var(--color-green);
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.btn-buy {
+    width: 100%;
+}
+
+/* ==========================================================================
+   Feedbacks (High Scores) - Mario Style Carousel
+   ========================================================================== */
+.feedbacks {
+    padding: 60px 0 80px;
+    background-color: var(--color-blue);
+    border-bottom: var(--border-thick);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.feedbacks .section-title, .feedbacks .section-subtitle {
+    color: var(--color-white);
+    text-shadow: 2px 2px 0px var(--color-black);
+}
+
+.carousel-container {
+    position: relative;
+    max-width: 800px;
+    margin: 40px auto 0;
+    padding-bottom: 40px; /* Espaço para o Mario e controles */
+    z-index: 2;
+}
+
+.carousel-viewport {
+    overflow: hidden;
+    width: 100%;
+    padding: 10px;
+}
+
+.carousel-track {
+    display: flex;
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    gap: 20px;
+    width: max-content;
+}
+
+.feedback-card {
+    width: calc(100vw - 60px); /* 100% menos o padding lateral */
+    max-width: 380px;
+    background: var(--color-white);
+    text-align: left;
+    white-space: normal;
+}
+
+.stars {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.feedback-text {
+    font-size: 16px;
+    font-style: italic;
+    margin-bottom: 20px;
+}
+
+.feedback-author {
+    font-family: var(--font-heading);
+    font-size: 12px;
+    color: var(--color-red);
+}
+
+.carousel-controls {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.btn-control {
+    background-color: var(--color-red);
+    color: var(--color-white);
+    font-size: 16px;
+    padding: 10px 20px;
+}
+
+.btn-control:hover {
+    background-color: #ff3344;
+}
+
+.mario-sprite {
+    font-size: 40px;
+    position: absolute;
+    bottom: 20px; /* Fica acima dos botões */
+    left: 10%;
+    z-index: 10;
+    transition: left 0.5s ease-in-out;
+}
+
+.mario-jump {
+    animation: jump 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@keyframes jump {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-60px); }
+    100% { transform: translateY(0); }
+}
+
+.ground-floor {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 40px;
+    background-color: var(--color-brown);
+    border-top: var(--border-thick);
+    z-index: 1;
+}
+
+.ground-floor::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 0;
+    width: 100%;
+    height: 12px;
+    background-image: repeating-linear-gradient(90deg, var(--color-green) 0px, var(--color-green) 20px, var(--color-black) 20px, var(--color-black) 24px);
+}
+
+/* ==========================================================================
+   Footer (Underground Level)
+   ========================================================================== */
+.footer {
+    background-color: var(--color-black);
+    color: var(--color-white);
+    padding: 40px 0 100px;
+    text-align: center;
+    position: relative;
+}
+
+.footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background-color: var(--color-brown);
+    border-bottom: var(--border-thick);
+}
+
+.footer-logo {
+    color: var(--color-white);
+    text-shadow: 2px 2px 0px var(--color-black);
+    margin-bottom: 24px;
+    margin-top: 20px;
+}
+
+.address {
+    font-size: 14px;
+    margin-bottom: 24px;
+    line-height: 1.8;
+}
+
+.copyright {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+/* ==========================================================================
+   Fixed WhatsApp CTA
+   ========================================================================== */
+.whatsapp-float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background-color: var(--color-green);
+    color: var(--color-white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid var(--color-black);
+    box-shadow: 4px 4px 0px var(--color-black);
+    z-index: 999;
+    animation: pulse 2s infinite;
+    transition: transform 0.2s;
+}
+
+.whatsapp-float svg {
+    width: 32px;
+    height: 32px;
+}
+
+.whatsapp-float:active {
+    transform: scale(0.95);
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 4px 4px 0px var(--color-black), 0 0 0 0 rgba(0, 168, 0, 0.7);
+    }
+    70% {
+        box-shadow: 4px 4px 0px var(--color-black), 0 0 0 15px rgba(0, 168, 0, 0);
+    }
+    100% {
+        box-shadow: 4px 4px 0px var(--color-black), 0 0 0 0 rgba(0, 168, 0, 0);
+    }
+}
+
+/* ==========================================================================
+   Desktop Adjustments (min-width: 768px)
+   ========================================================================== */
+@media (min-width: 768px) {
+    h1 { font-size: 28px; }
+    h2 { font-size: 24px; }
+    h3 { font-size: 18px; }
+    
+    .btn {
+        font-size: 16px;
+        padding: 20px 32px;
+    }
+    
+    .hero {
+        padding: 100px 0 120px;
+    }
+    
+    .hero-title {
+        font-size: 32px;
+    }
+    
+    .hud-container {
+        flex-direction: row;
+        justify-content: space-around;
+    }
+    
+    .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .shop-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .feedback-card {
+        width: 380px; /* Largura fixa no desktop */
+    }
+    
+    .whatsapp-float {
+        bottom: 40px;
+        right: 40px;
+        width: 70px;
+        height: 70px;
+    }
+    
+    .whatsapp-float svg {
+        width: 38px;
+        height: 38px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .shop-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
